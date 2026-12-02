@@ -3,8 +3,8 @@
 A Bengali-first, doctor-led digital companion for daily diabetes tracking and prevention education.
 Built for AETHERMIND Round 1.
 
-**Live prototype:** [add your deployed URL here]
-**Pitch deck:** [add Google Drive link]  |  **Video pitch:** [add YouTube link]
+**Live prototype:** [https://naahi-rihan.github.io/diabetes-bangla/]
+**Pitch deck:** [https://drive.google.com/file/d/1TRXiDJ8_eQ2B4YgkNCGKEIZETDkYA4MD/view?usp=sharing]  |  **Video pitch:** [https://www.youtube.com/@naahimumtajrihan3104]
 
 ## Problem
 More than half of people with diabetes in Bangladesh are undiagnosed, and most digital health tools assume English literacy.
