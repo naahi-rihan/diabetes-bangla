@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diabetes Bangla</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🩸%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3fb;--card:#fff;--ink:#1f2937;--mut:#64748b;--pri:#4f5fe0;--pri2:#6b7af0;--line:#e2e8f0;--ok:#16a34a;--okb:#dcfce7;--lowc:#dc2626;--lowb:#fee2e2;--pre:#d97706;--preb:#fef3c7;--hi:#9333ea;--hib:#f3e8ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f172a;--card:#1e293b;--ink:#e5e7eb;--mut:#94a3b8;--line:#334155;--okb:#14532d;--lowb:#7f1d1d;--preb:#78350f;--hib:#581c87}}
+:root[data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--ink:#e5e7eb;--mut:#94a3b8;--line:#334155;--okb:#14532d;--lowb:#7f1d1d;--preb:#78350f;--hib:#581c87}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Outfit','Noto Sans Bengali',system-ui,sans-serif;display:flex;justify-content:center}
+.app{width:100%;max-width:480px;min-height:100vh;padding:14px 14px 90px;position:relative}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+h1{font-size:20px;margin:0}.sub{font-size:12px;color:var(--mut)}
+.lang{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.card{background:var(--card);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.hero{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff}
+.big{font-size:52px;font-weight:700;line-height:1}.unit{opacity:.85;margin-left:6px}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:12px;margin-left:8px;vertical-align:middle}
+.s-low{background:var(--lowb);color:var(--lowc)}.s-normal{background:var(--okb);color:var(--ok)}.s-pre{background:var(--preb);color:var(--pre)}.s-high{background:var(--hib);color:var(--hi)}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mini{text-align:center}.mini b{display:block;font-size:20px}.mini span{font-size:12px;opacity:.85}
+.tile{background:var(--card);border-radius:14px;padding:10px;text-align:center}.tile b{font-size:20px;display:block}.tile span{font-size:12px;color:var(--mut)}
+h2{font-size:15px;margin:0 0 8px}
+.ins{display:flex;gap:8px;font-size:14px;margin:6px 0}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;padding-bottom:2px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:6px 12px;font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.rd{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.rd:last-child{border:0}
+.bar{width:4px;align-self:stretch;border-radius:2px}.rd .v{font-size:22px;font-weight:700;min-width:54px}.rd .m{flex:1;font-size:13px}.rd .m small{color:var(--mut);display:block}
+.del{background:none;border:0;color:var(--mut);font-size:18px;cursor:pointer}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 0 calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;background:none;border:0;color:var(--mut);font:inherit;font-size:12px;padding:6px;cursor:pointer}nav button.on{color:var(--pri);font-weight:700}
+.fab{position:fixed;right:max(16px,calc(50% - 224px));bottom:calc(70px + env(safe-area-inset-bottom,0px));background:var(--pri);color:#fff;border:0;border-radius:28px;padding:14px 20px;font:inherit;font-weight:600;box-shadow:0 6px 18px rgba(79,95,224,.45);cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center;z-index:9}.modal.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+input{width:100%;font:inherit;font-size:28px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin:6px 0 12px}
+.btn{border:0;border-radius:14px;padding:12px;font:inherit;font-weight:600;cursor:pointer;width:100%;background:var(--pri);color:#fff;margin-top:6px}.btn.g{background:var(--bg);color:var(--ink)}
+.warn{background:var(--lowb);color:var(--lowc);border-radius:12px;padding:10px;font-size:14px;margin-bottom:8px;display:none}.warn.on{display:block}
+.disc{font-size:12px;color:var(--mut);margin-top:6px}.tag{font-size:11px;background:var(--preb);color:var(--pre);padding:2px 8px;border-radius:10px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header><div><h1 id="ttl"></h1><div class="sub" id="date"></div></div><button class="lang" id="lang" aria-label="Language"></button></header>
+  <main id="main"></main>
+  <div class="disc" id="disc"></div>
+</div>
+<button class="fab" id="fab"></button>
+<nav id="nav"></nav>
+<div class="modal" id="modal"><div class="sheet">
+  <h2 id="mt"></h2>
+  <input id="val" type="number" inputmode="numeric" min="1" max="800" placeholder="mg/dL">
+  <div class="chips" id="ctxs"></div>
+  <div class="warn" id="warn"></div>
+  <button class="btn" id="save"></button><button class="btn g" id="cancel"></button>
+</div></div>
+<script>
+const T={en:{app:'Diabetes Bangla',dash:'Dashboard',hist:'History',stats:'Stats',tips:'Tips',latest:'Latest reading',none:'No readings yet. Tap Quick Log.',avg:'Average',hi:'Highest',lo:'Lowest',inr:'In range',n:'Readings',w7:'Last 7 days',ins:'Today\'s insights',all:'All',fasting:'Fasting',before:'Before meal',after:'After meal',bed:'Bedtime',low:'Low',normal:'Normal',pre:'Pre-diabetes range',high:'High',log:'Quick Log',save:'Save',cancel:'Cancel',bg:'Blood sugar (mg/dL)',mt:'Log a reading',sample:'Sample data',clear:'Clear sample data',empty:'Nothing here yet.',byctx:'Average by meal context',dist:'Range distribution',
+i1:p=>`${p}% of your readings are in range. Keep it up!`,i2:'Many recent readings are out of range. Consider talking to your doctor.',i3:(a,b)=>`Your average changed from ${a} to ${b} mg/dL over the last days.`,
+wl:'Very low reading. If it is correct, seek urgent medical care now.',wh:'Very high reading. If it is correct, contact a doctor or urgent care promptly.',bad:'Please enter a value between 20 and 600 mg/dL.',
+disc:'For tracking and education only. Not a diagnosis or dosing tool. Ranges follow common guidelines and are pending clinician review. Always follow your doctor\'s advice.',
+tp:[['Stay hydrated','Drinking enough water helps your kidneys flush out excess blood sugar.'],['Walk after meals','A 15-minute walk after eating can help lower blood sugar.'],['Balance your plate','Fill half your plate with vegetables; reduce rice portions and add dal or fish.'],['Log at the same times','Checking at consistent times makes your trends easier to read.'],['Look after your feet','Check your feet daily for cuts or sores and tell your doctor early.']]},
+bn:{app:'ডায়াবেটিস বাংলা',dash:'ড্যাশবোর্ড',hist:'ইতিহাস',stats:'পরিসংখ্যান',tips:'পরামর্শ',latest:'সর্বশেষ রিডিং',none:'এখনো কোনো রিডিং নেই। দ্রুত লগ চাপুন।',avg:'গড়',hi:'সর্বোচ্চ',lo:'সর্বনিম্ন',inr:'সীমার মধ্যে',n:'রিডিং',w7:'গত ৭ দিন',ins:'আজকের ইনসাইট',all:'সব',fasting:'খালি পেটে',before:'খাবারের আগে',after:'খাবারের পরে',bed:'ঘুমানোর আগে',low:'কম',normal:'স্বাভাবিক',pre:'প্রি-ডায়াবেটিস সীমা',high:'বেশি',log:'দ্রুত লগ',save:'সংরক্ষণ',cancel:'বাতিল',bg:'রক্তে শর্করা (mg/dL)',mt:'রিডিং যোগ করুন',sample:'নমুনা তথ্য',clear:'নমুনা তথ্য মুছুন',empty:'এখানে কিছু নেই।',byctx:'খাবারের সময় অনুযায়ী গড়',dist:'রিডিংয়ের বণ্টন',
+i1:p=>`আপনার ${p}% রিডিং সীমার মধ্যে আছে। চালিয়ে যান!`,i2:'সাম্প্রতিক অনেক রিডিং সীমার বাইরে। ডাক্তারের সাথে কথা বলুন।',i3:(a,b)=>`আপনার গড় ${a} থেকে ${b} mg/dL-এ বদলেছে।`,
+wl:'খুব কম রিডিং। এটি সঠিক হলে এখনই জরুরি চিকিৎসা নিন।',wh:'খুব বেশি রিডিং। এটি সঠিক হলে দ্রুত ডাক্তার বা জরুরি সেবার সাথে যোগাযোগ করুন।',bad:'২০ থেকে ৬০০ mg/dL-এর মধ্যে একটি মান দিন।',
+disc:'এই অ্যাপ শুধু ট্র্যাকিং ও শিক্ষার জন্য। এটি রোগ নির্ণয় বা ওষুধের ডোজ নির্দেশ করে না। সীমাগুলো সাধারণ নির্দেশিকা অনুযায়ী এবং চিকিৎসক পর্যালোচনার অপেক্ষায়। সবসময় ডাক্তারের পরামর্শ মানুন।',
+tp:[['পর্যাপ্ত পানি পান করুন','পানি কিডনিকে রক্তের অতিরিক্ত শর্করা বের করে দিতে সাহায্য করে।'],['খাবারের পর হাঁটুন','খাবারের পর ১৫ মিনিট হাঁটলে রক্তে শর্করা কমাতে সাহায্য হয়।'],['প্লেট সুষম রাখুন','প্লেটের অর্ধেক সবজি রাখুন, ভাত কমান এবং ডাল বা মাছ যোগ করুন।'],['একই সময়ে রিডিং নিন','নিয়মিত সময়ে মাপলে ট্রেন্ড বোঝা সহজ হয়।'],['পায়ের যত্ন নিন','প্রতিদিন পা দেখুন; কাটা বা ঘা হলে দ্রুত ডাক্তারকে জানান।']]}};
+const CTX=['fasting','before','after','bed'];
+const st={lang:'en',tab:'dash',f:'all',ctx:'fasting',rs:[],sample:true};
+const $=id=>document.getElementById(id);
+const t=k=>T[st.lang][k];
+const num=n=>Number(n).toLocaleString(st.lang==='bn'?'bn-BD':'en-US',{maximumFractionDigits:0,useGrouping:false});
+function cls(v,c){const post=c==='after';if(v<70)return'low';if(post)return v<140?'normal':v<200?'pre':'high';return v<100?'normal':v<126?'pre':'high'}
+const save=()=>{try{localStorage.setItem('db_state',JSON.stringify({lang:st.lang,rs:st.rs,sample:st.sample}))}catch(e){}};
+function load(){try{const s=JSON.parse(localStorage.getItem('db_state')||'null');if(s){st.lang=s.lang;st.rs=s.rs;st.sample=s.sample;return true}}catch(e){}return false}
+function seed(){const d=[[6,8,104,'fasting'],[6,14,138,'after'],[5,8,98,'fasting'],[5,21,112,'bed'],[4,8,102,'fasting'],[4,13,152,'after'],[3,8,95,'fasting'],[3,19,100,'before'],[2,8,97,'fasting'],[2,14,132,'after'],[1,8,92,'fasting'],[1,20,108,'bed'],[0,8,96,'fasting']];
+ const n=new Date();st.rs=d.map(([a,h,v,c],i)=>{const x=new Date(n);x.setDate(x.getDate()-a);x.setHours(h,0,0,0);if(x>n)x.setHours(n.getHours(),0,0,0);return{id:i,t:x.getTime(),v,c}});st.sample=true}
+const dstr=ts=>new Date(ts).toLocaleDateString(st.lang==='bn'?'bn-BD':'en-GB',{day:'numeric',month:'short',year:'numeric'});
+const tstr=ts=>new Date(ts).toLocaleTimeString(st.lang==='bn'?'bn-BD':'en-GB',{hour:'2-digit',minute:'2-digit'});
+const sorted=()=>[...st.rs].sort((a,b)=>b.t-a.t);
+const badge=(v,c)=>{const k=cls(v,c);return`<span class="badge s-${k}">${t(k)}</span>`};
+function row(r){const k=cls(r.v,r.c),col={low:'var(--lowc)',normal:'var(--ok)',pre:'var(--pre)',high:'var(--hi)'}[k];
+ return`<div class="rd"><div class="bar" style="background:${col}"></div><div class="v" style="color:${col}">${num(r.v)}</div><div class="m"><b>${t(r.c)}</b>${badge(r.v,r.c)}<small>${dstr(r.t)} · ${tstr(r.t)}</small></div><button class="del" data-id="${r.id}" aria-label="Delete">✕</button></div>`}
+function chart(){const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=d.toDateString();const v=st.rs.filter(r=>new Date(r.t).toDateString()===k).map(r=>r.v);days.push({d,a:v.length?v.reduce((x,y)=>x+y,0)/v.length:null})}
+ const H=120,mx=250;let s=`<svg viewBox="0 0 320 160" width="100%" role="img" aria-label="${t('w7')}">`;
+ [70,140].forEach(l=>{const y=H-(l/mx)*H+10;s+=`<line x1="0" x2="320" y1="${y}" y2="${y}" stroke="var(--line)" stroke-dasharray="4"/><text x="318" y="${y-2}" font-size="9" text-anchor="end" fill="var(--mut)">${num(l)}</text>`});
+ days.forEach((x,i)=>{const bx=12+i*44;if(x.a!==null){const h=Math.max(4,(x.a/mx)*H),k=x.a<70?'low':x.a<=140?'normal':x.a<=180?'pre':'high',col={low:'var(--lowc)',normal:'var(--ok)',pre:'var(--pre)',high:'var(--hi)'}[k];s+=`<rect x="${bx}" y="${H-h+10}" width="30" height="${h}" rx="6" fill="${col}"/><text x="${bx+15}" y="${H-h+6}" font-size="10" text-anchor="middle" fill="var(--ink)">${num(x.a)}</text>`}
+  s+=`<text x="${bx+15}" y="152" font-size="10" text-anchor="middle" fill="var(--mut)">${x.d.toLocaleDateString(st.lang==='bn'?'bn-BD':'en-GB',{weekday:'short'})}</text>`});return s+'</svg>'}
+function insights(){const a=sorted(),o=[];if(!a.length)return'';const rec=a.slice(0,7),inr=Math.round(rec.filter(r=>cls(r.v,r.c)==='normal').length/rec.length*100);
+ o.push(inr>=60?['✅',t('i1')(num(inr))]:['⚠️',t('i2')]);
+ if(a.length>=6){const h=a.slice(0,3).reduce((x,r)=>x+r.v,0)/3,p=a.slice(3,6).reduce((x,r)=>x+r.v,0)/3;o.push(['📈',t('i3')(num(p),num(h))])}
+ return o.map(([i,x])=>`<div class="ins"><span>${i}</span><span>${x}</span></div>`).join('')}
+function dash(){const a=sorted(),l=a[0];if(!l)return`<div class="card hero">${t('none')}</div>`;
+ const vs=a.map(r=>r.v),avg=vs.reduce((x,y)=>x+y,0)/vs.length,inr=Math.round(a.filter(r=>cls(r.v,r.c)==='normal').length/a.length*100),tip=T[st.lang].tp[new Date().getDate()%5];
+ return`<div class="card hero"><div style="font-size:13px;opacity:.9">${t('latest')} · ${tstr(l.t)}</div><div style="margin:6px 0"><span class="big">${num(l.v)}</span><span class="unit">mg/dL</span>${badge(l.v,l.c)}</div><div style="font-size:13px;margin-bottom:10px">${t(l.c)}</div><div class="row3"><div class="mini"><b>${num(a.length)}</b><span>${t('n')}</span></div><div class="mini"><b>${num(avg)}</b><span>${t('avg')}</span></div><div class="mini"><b>${num(inr)}%</b><span>${t('inr')}</span></div></div></div>
+ <div class="row3" style="margin-bottom:12px"><div class="tile"><b>${num(Math.max(...vs))}</b><span>${t('hi')}</span></div><div class="tile"><b>${num(Math.min(...vs))}</b><span>${t('lo')}</span></div><div class="tile"><b>${num(avg)}</b><span>${t('avg')}</span></div></div>
+ <div class="card"><h2>${t('w7')}</h2>${chart()}</div><div class="card"><h2>✨ ${t('ins')}</h2>${insights()}</div><div class="card"><h2>💡 ${tip[0]}</h2><div style="font-size:14px">${tip[1]}</div></div>`}
+function hist(){const ch=['all',...CTX].map(c=>`<button class="chip ${st.f===c?'on':''}" data-f="${c}">${t(c)}</button>`).join('');const a=sorted().filter(r=>st.f==='all'||r.c===st.f);
+ return`<div class="chips">${ch}</div><div class="card">${a.length?a.map(row).join(''):t('empty')}</div>`}
+function stats(){const a=st.rs;if(!a.length)return`<div class="card">${t('empty')}</div>`;
+ const by=CTX.map(c=>{const x=a.filter(r=>r.c===c);return x.length?`<div class="ins"><b style="min-width:110px">${t(c)}</b><span>${num(x.reduce((s,r)=>s+r.v,0)/x.length)} mg/dL</span></div>`:''}).join('');
+ const d={low:0,normal:0,pre:0,high:0};a.forEach(r=>d[cls(r.v,r.c)]++);
+ const bars=Object.keys(d).map(k=>`<div class="ins"><span class="badge s-${k}" style="min-width:120px;margin:0">${t(k)}</span><div style="flex:1;background:var(--bg);border-radius:6px;height:14px;align-self:center"><div style="width:${d[k]/a.length*100}%;background:currentColor;height:14px;border-radius:6px" class="s-${k}"></div></div><span>${num(d[k])}</span></div>`).join('');
+ return`<div class="card"><h2>${t('byctx')}</h2>${by}</div><div class="card"><h2>${t('dist')}</h2>${bars}</div>`}
+function tips(){return T[st.lang].tp.map(([a,b])=>`<div class="card"><h2>💡 ${a}</h2><div style="font-size:14px">${b}</div></div>`).join('')+(st.sample?`<button class="btn g" id="clr">${t('clear')}</button>`:'')}
+function render(){document.documentElement.lang=st.lang==='bn'?'bn':'en';$('ttl').textContent=t('app');$('date').innerHTML=dstr(Date.now())+(st.sample?` <span class="tag">${t('sample')}</span>`:'');
+ $('lang').textContent=st.lang==='en'?'বাংলা':'English';$('fab').textContent='＋ '+t('log');$('disc').textContent=t('disc');
+ $('main').innerHTML={dash,hist,stats,tips}[st.tab]();
+ $('nav').innerHTML=[['dash','🏠'],['hist','📋'],['stats','📊'],['tips','💡']].map(([k,i])=>`<button class="${st.tab===k?'on':''}" data-t="${k}">${i}<br>${t(k)}</button>`).join('');
+ $('mt').textContent=t('mt');$('save').textContent=t('save');$('cancel').textContent=t('cancel');
+ $('ctxs').innerHTML=CTX.map(c=>`<button class="chip ${st.ctx===c?'on':''}" data-c="${c}">${t(c)}</button>`).join('');
+ const cl=$('clr');if(cl)cl.onclick=()=>{st.rs=[];st.sample=false;save();render()}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.t){st.tab=b.dataset.t;render()}else if(b.dataset.f){st.f=b.dataset.f;render()}
+ else if(b.dataset.c){st.ctx=b.dataset.c;render()}
+ else if(b.dataset.id!==undefined){st.rs=st.rs.filter(r=>String(r.id)!==b.dataset.id);save();render()}});
+$('lang').onclick=()=>{st.lang=st.lang==='en'?'bn':'en';save();render()};
+function openM(){$('val').value='';$('warn').className='warn';$('warn').dataset.ok='';$('modal').classList.add('on');setTimeout(()=>$('val').focus(),50)}
+$('fab').onclick=openM;$('cancel').onclick=()=>$('modal').classList.remove('on');
+$('save').onclick=()=>{const v=parseFloat($('val').value),w=$('warn');
+ if(!(v>=20&&v<=600)){w.textContent=t('bad');w.className='warn on';return}
+ if((v<54||v>400)&&w.dataset.ok!=='1'){w.textContent=(v<54?t('wl'):t('wh'))+' ('+t('save')+'?)';w.className='warn on';w.dataset.ok='1';return}
+ if(st.sample){st.rs=[];st.sample=false}
+ st.rs.push({id:Date.now(),t:Date.now(),v:Math.round(v),c:st.ctx});save();$('modal').classList.remove('on');st.tab='dash';render()};
+if(!load())seed();render();
+</script>
+</body>
+</html>
